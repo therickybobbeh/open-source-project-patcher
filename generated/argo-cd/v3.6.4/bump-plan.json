@@ -1,12 +1,25 @@
 {
   "recipe": "argo-cd",
   "line": "v3.6",
-  "tag": "v3.6.1",
-  "commit": "94037c4d4e1af4bd0651d37a179fbd9e347e668c",
+  "tag": "v3.6.4",
+  "commit": "79451a971995f2e3d61cb6dd222755f78c172afd",
   "status": "success",
   "requires": {},
   "plan": {
     "bumps": [
+      {
+        "ecosystem": "gomod",
+        "target": "gitops-engine/go.mod",
+        "name": "go.opentelemetry.io/otel/trace",
+        "installed": "v1.44.0",
+        "to": "v1.47.0",
+        "level": "minor",
+        "reasons": [
+          "CVE-2026-128085"
+        ],
+        "direct": false,
+        "dir": "gitops-engine"
+      },
       {
         "ecosystem": "gomod",
         "target": "gitops-engine/go.mod",
@@ -38,6 +51,45 @@
         ],
         "direct": false,
         "dir": "gitops-engine"
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "go.opentelemetry.io/otel/sdk",
+        "installed": "v1.46.0",
+        "to": "v1.47.0",
+        "level": "minor",
+        "reasons": [
+          "CVE-2026-128085"
+        ],
+        "direct": true,
+        "dir": "."
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "go.opentelemetry.io/otel/trace",
+        "installed": "v1.46.0",
+        "to": "v1.47.0",
+        "level": "minor",
+        "reasons": [
+          "CVE-2026-128085"
+        ],
+        "direct": true,
+        "dir": "."
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "golang.org/x/crypto",
+        "installed": "v0.58.0",
+        "to": "v0.59.0",
+        "level": "minor",
+        "reasons": [
+          "GO-2026-5932"
+        ],
+        "direct": true,
+        "dir": "."
       },
       {
         "ecosystem": "pnpm",
@@ -149,17 +201,6 @@
         "why": "no fixed version"
       },
       {
-        "ecosystem": "gomod",
-        "target": "go.mod",
-        "name": "golang.org/x/crypto",
-        "installed": "v0.58.0",
-        "vuln_id": "GO-2026-5932",
-        "severity": "UNKNOWN",
-        "fixed": "0.58.1-0.20261009181718-2f1f834330b2",
-        "why": "cooldown: v0.59.0 released 2 day(s) ago (eligible 2026-11-18)",
-        "eligible": "2026-11-18T07:23:42+00:00"
-      },
-      {
         "ecosystem": "pnpm",
         "target": "ui/pnpm-lock.yaml",
         "name": "linkify-it",
@@ -192,6 +233,16 @@
       {
         "ecosystem": "pnpm",
         "target": "ui/pnpm-lock.yaml",
+        "name": "minimatch",
+        "installed": "9.0.9",
+        "vuln_id": "CVE-2026-140006",
+        "severity": "MEDIUM",
+        "fixed": "11.0.8",
+        "why": "needs-human: fix requires a bump beyond the `minor` policy"
+      },
+      {
+        "ecosystem": "pnpm",
+        "target": "ui/pnpm-lock.yaml",
         "name": "uuid",
         "installed": "9.0.1",
         "vuln_id": "CVE-2026-41907",
@@ -203,6 +254,42 @@
     "toolchain": {}
   },
   "changes": [
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "go.opentelemetry.io/otel/sdk",
+      "old": "v1.46.0",
+      "new": "v1.47.0",
+      "note": "CVE-2026-128085",
+      "level": "minor"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "go.opentelemetry.io/otel/trace",
+      "old": "v1.46.0",
+      "new": "v1.47.0",
+      "note": "CVE-2026-128085",
+      "level": "minor"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "golang.org/x/crypto",
+      "old": "v0.58.0",
+      "new": "v0.59.0",
+      "note": "GO-2026-5932",
+      "level": "minor"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "gitops-engine/go.mod",
+      "name": "go.opentelemetry.io/otel/trace",
+      "old": "v1.44.0",
+      "new": "v1.47.0",
+      "note": "CVE-2026-128085",
+      "level": "minor"
+    },
     {
       "ecosystem": "gomod",
       "target": "gitops-engine/go.mod",
@@ -279,17 +366,17 @@
       "ecosystem": "dockerfile",
       "target": "Dockerfile",
       "name": "docker.io/library/golang",
-      "old": "golang:1.27.3@sha256:957861185dbf29d93668ace41e011d091c6e779953d47f0316ef2cc58e28fe2b",
-      "new": "golang:1.27.4@sha256:5e8afd493a7124a8586e134d9b532731161d4b9becf9dee5a5956b107426f93d",
-      "note": "1.27.3 -> 1.27.4",
+      "old": "golang:1.27.4@sha256:08bcb99a38f85a265f9a93d1d3323e2440eec333380f3ea26ee0dec9264bb41c",
+      "new": "golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5",
+      "note": "base image refresh",
       "level": "patch"
     },
     {
       "ecosystem": "dockerfile",
       "target": "Dockerfile",
       "name": "ARG BASE_IMAGE",
-      "old": "ubuntu:26.04@sha256:2260313b31c8c011cd2eebe728008efac1b3982be73eb71348ea2648d2c0e09b",
-      "new": "ubuntu:26.04@sha256:065aa8626841f16057b78b027b464cd59c4fac36c204c72dcbf48d66f5fa8a96",
+      "old": "ubuntu:26.04@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db",
+      "new": "ubuntu:26.04@sha256:2431ef40ba297198424288808116592542a461063c4abe97e2bbe048582b8d49",
       "note": "base image refresh",
       "level": "patch"
     },
@@ -306,9 +393,9 @@
       "ecosystem": "dockerfile",
       "target": "Dockerfile",
       "name": "docker.io/library/golang",
-      "old": "golang:1.27.3@sha256:957861185dbf29d93668ace41e011d091c6e779953d47f0316ef2cc58e28fe2b",
-      "new": "golang:1.27.4@sha256:5e8afd493a7124a8586e134d9b532731161d4b9becf9dee5a5956b107426f93d",
-      "note": "1.27.3 -> 1.27.4",
+      "old": "golang:1.27.4@sha256:08bcb99a38f85a265f9a93d1d3323e2440eec333380f3ea26ee0dec9264bb41c",
+      "new": "golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5",
+      "note": "base image refresh",
       "level": "patch"
     }
   ],
@@ -317,8 +404,8 @@
       "ecosystem": "dockerfile",
       "target": "Dockerfile",
       "name": "docker.io/library/node",
-      "wanted": "24.22.3",
-      "error": "newer tag 24.22.3 exists beyond the `patch` level for base images (set `level: minor` on this dockerfile ecosystem, or bump it in patches/)",
+      "wanted": "24.23.0",
+      "error": "newer tag 24.23.0 exists beyond the `patch` level for base images (set `level: minor` on this dockerfile ecosystem, or bump it in patches/)",
       "hint": true
     }
   ],
@@ -354,17 +441,6 @@
       "why": "no fixed version"
     },
     {
-      "ecosystem": "gomod",
-      "target": "go.mod",
-      "name": "golang.org/x/crypto",
-      "installed": "v0.58.0",
-      "vuln_id": "GO-2026-5932",
-      "severity": "UNKNOWN",
-      "fixed": "0.58.1-0.20261009181718-2f1f834330b2",
-      "why": "cooldown: v0.59.0 released 2 day(s) ago (eligible 2026-11-18)",
-      "eligible": "2026-11-18T07:23:42+00:00"
-    },
-    {
       "ecosystem": "pnpm",
       "target": "ui/pnpm-lock.yaml",
       "name": "linkify-it",
@@ -392,6 +468,16 @@
       "vuln_id": "CVE-2026-118764",
       "severity": "MEDIUM",
       "fixed": "11.0.1",
+      "why": "needs-human: fix requires a bump beyond the `minor` policy"
+    },
+    {
+      "ecosystem": "pnpm",
+      "target": "ui/pnpm-lock.yaml",
+      "name": "minimatch",
+      "installed": "9.0.9",
+      "vuln_id": "CVE-2026-140006",
+      "severity": "MEDIUM",
+      "fixed": "11.0.8",
       "why": "needs-human: fix requires a bump beyond the `minor` policy"
     },
     {
@@ -442,16 +528,11 @@
   },
   "leftovers": {
     "argocd": [
-      "CVE-2026-78661|golang.org/x/net|usr/local/bin/helm",
-      "CVE-2026-97045|golang.org/x/net|usr/local/bin/helm",
-      "CVE-2026-97054|stdlib|usr/bin/pebble",
-      "GO-2026-5932|golang.org/x/crypto|usr/local/bin/argocd",
-      "GO-2026-5932|golang.org/x/crypto|usr/local/bin/git-lfs",
-      "GO-2026-5932|golang.org/x/crypto|usr/local/bin/helm"
+      "CVE-2026-97054|stdlib|usr/bin/pebble"
     ]
   },
   "upstream": {
     "released": "v3.6.1",
-    "level": "same"
+    "level": "patch"
   }
 }
