@@ -1,0 +1,123 @@
+{
+  "recipe": "splunk-otel-collector",
+  "line": "v0",
+  "tag": "v0.166.0",
+  "commit": "444badc2061bd86dccd75b76eaa351ddc0364e27",
+  "status": "success",
+  "requires": {},
+  "plan": {
+    "bumps": [],
+    "unresolved": [
+      {
+        "ecosystem": "gomod",
+        "target": "internal/signalfx-agent/go.mod",
+        "name": "golang.org/x/crypto",
+        "installed": "v0.58.0",
+        "vuln_id": "GO-2026-5932",
+        "severity": "UNKNOWN",
+        "fixed": "0.58.1-0.20261009181718-2f1f834330b2",
+        "why": "needs-human: fix requires a bump beyond the `patch` policy"
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "pkg/receiver/smartagentreceiver/go.mod",
+        "name": "golang.org/x/crypto",
+        "installed": "v0.58.0",
+        "vuln_id": "GO-2026-5932",
+        "severity": "UNKNOWN",
+        "fixed": "0.58.1-0.20261009181718-2f1f834330b2",
+        "why": "needs-human: fix requires a bump beyond the `patch` policy"
+      }
+    ],
+    "toolchain": {}
+  },
+  "changes": [
+    {
+      "ecosystem": "dockerfile",
+      "target": "cmd/otelcol/Dockerfile",
+      "name": "docker.io/alpine",
+      "old": "alpine:3.24",
+      "new": "alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
+      "note": "base image refresh",
+      "level": "patch"
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "cmd/otelcol/Dockerfile",
+      "name": "docker.io/alpine",
+      "old": "alpine:3.17.0",
+      "new": "alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
+      "note": "3.17.0 -> 3.24.4 (minVersions: the 3.24 line)",
+      "level": "patch"
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "cmd/otelcol/Dockerfile",
+      "name": "docker.io/debian",
+      "old": "debian:13",
+      "new": "debian:13@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2",
+      "note": "base image refresh",
+      "level": "patch"
+    }
+  ],
+  "failures": [
+    {
+      "ecosystem": "dockerfile",
+      "target": "cmd/otelcol/Dockerfile",
+      "name": "docker.io/alpine",
+      "wanted": "3.25",
+      "error": "newer tag 3.25 exists beyond the `patch` level for base images (set `level: minor` on this dockerfile ecosystem, or bump it in patches/)",
+      "hint": true
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "cmd/otelcol/Dockerfile",
+      "name": "docker.io/alpine",
+      "wanted": "3.25.0",
+      "error": "newer tag 3.25.0 exists beyond the `patch` level for base images (set `level: minor` on this dockerfile ecosystem, or bump it in patches/)",
+      "hint": true
+    }
+  ],
+  "unresolved": [
+    {
+      "ecosystem": "gomod",
+      "target": "internal/signalfx-agent/go.mod",
+      "name": "golang.org/x/crypto",
+      "installed": "v0.58.0",
+      "vuln_id": "GO-2026-5932",
+      "severity": "UNKNOWN",
+      "fixed": "0.58.1-0.20261009181718-2f1f834330b2",
+      "why": "needs-human: fix requires a bump beyond the `patch` policy"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "pkg/receiver/smartagentreceiver/go.mod",
+      "name": "golang.org/x/crypto",
+      "installed": "v0.58.0",
+      "vuln_id": "GO-2026-5932",
+      "severity": "UNKNOWN",
+      "fixed": "0.58.1-0.20261009181718-2f1f834330b2",
+      "why": "needs-human: fix requires a bump beyond the `patch` policy"
+    }
+  ],
+  "skips": [],
+  "tests": {
+    "configured": true,
+    "ran": true,
+    "passed": true
+  },
+  "gate": {
+    "splunk-otel-collector": {
+      "passed": true,
+      "deny": [],
+      "warn": []
+    }
+  },
+  "leftovers": {
+    "splunk-otel-collector": []
+  },
+  "upstream": {
+    "released": "v0.164.0",
+    "level": "minor"
+  }
+}
