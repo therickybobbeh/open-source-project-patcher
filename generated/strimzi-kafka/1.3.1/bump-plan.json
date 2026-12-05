@@ -15,8 +15,7 @@
         "to": "33.7.2-android",
         "level": "minor",
         "reasons": [
-          "CVE-2026-102554",
-          "override: CVE-2026-102554 is fixed in 33.7.2, published as 33.7.2-android (the flavor the add-ons use)"
+          "CVE-2026-102554"
         ],
         "direct": false,
         "dir": "docker-images/artifacts/kafka-thirdparty-libs/4.3.2"
@@ -43,7 +42,7 @@
       "name": "com.google.guava:guava",
       "old": "33.5.0-android",
       "new": "33.7.2-android",
-      "note": "CVE-2026-102554, override: CVE-2026-102554 is fixed in 33.7.2, published as 33.7.2-android (the flavor the add-ons use)",
+      "note": "CVE-2026-102554",
       "level": "minor"
     },
     {
@@ -51,7 +50,7 @@
       "target": "docker-images/base/Dockerfile",
       "name": "registry.access.redhat.com/ubi9/ubi-minimal",
       "old": "ubi-minimal:latest",
-      "new": "ubi-minimal:latest@sha256:f26ef64172ea61f5ac5ba4be8c5c738bf8760b22b3e5148ce7b40f7308ab32db",
+      "new": "ubi-minimal:latest@sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411",
       "note": "base image refresh",
       "level": "patch"
     },
@@ -60,7 +59,7 @@
       "target": "docker-images/base/Dockerfile",
       "name": "registry.access.redhat.com/ubi9/ubi-minimal",
       "old": "ubi-minimal:latest",
-      "new": "ubi-minimal:latest@sha256:f26ef64172ea61f5ac5ba4be8c5c738bf8760b22b3e5148ce7b40f7308ab32db",
+      "new": "ubi-minimal:latest@sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411",
       "note": "base image refresh",
       "level": "patch"
     }
@@ -123,8 +122,7 @@
       "CVE-2026-91776|com.fasterxml.jackson.core:jackson-databind|opt/cruise-control/libs/jackson-databind-2.21.1.jar",
       "CVE-2026-91777|com.fasterxml.jackson.core:jackson-databind|opt/cruise-control/libs/jackson-databind-2.21.1.jar",
       "CVE-2026-93451|org.xerial.snappy:snappy-java|opt/cruise-control/libs/snappy-java-1.1.10.5.jar",
-      "GHSA-mhm7-754m-9p8w|com.fasterxml.jackson.core:jackson-databind|opt/cruise-control/libs/jackson-databind-2.21.1.jar",
-      "GO-2026-5932|golang.org/x/crypto|opt/kafka-exporter/kafka_exporter"
+      "GHSA-mhm7-754m-9p8w|com.fasterxml.jackson.core:jackson-databind|opt/cruise-control/libs/jackson-databind-2.21.1.jar"
     ]
   },
   "upstream": {
