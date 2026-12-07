@@ -1,0 +1,55 @@
+{
+  "recipe": "trivy-operator",
+  "line": "v0",
+  "tag": "v0.37.0",
+  "commit": "afd392c9a699385c68e0956db439d96f09a4f8f2",
+  "status": "success",
+  "requires": {},
+  "plan": {
+    "bumps": [],
+    "unresolved": [],
+    "toolchain": {}
+  },
+  "changes": [
+    {
+      "ecosystem": "dockerfile",
+      "target": "build/trivy-operator/Dockerfile",
+      "name": "alpine",
+      "old": "alpine:3.24.2",
+      "new": "alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
+      "note": "3.24.2 -> 3.24.4",
+      "level": "patch"
+    }
+  ],
+  "failures": [
+    {
+      "ecosystem": "dockerfile",
+      "target": "build/trivy-operator/Dockerfile",
+      "name": "alpine",
+      "wanted": "3.25.0",
+      "error": "newer tag 3.25.0 exists beyond the `patch` level for base images (set `level: minor` on this dockerfile ecosystem, or bump it in patches/)",
+      "hint": true
+    }
+  ],
+  "unresolved": [],
+  "skips": [],
+  "tests": {
+    "configured": true,
+    "ran": true,
+    "passed": true
+  },
+  "gate": {
+    "trivy-operator": {
+      "passed": true,
+      "deny": [],
+      "warn": []
+    }
+  },
+  "leftovers": {
+    "trivy-operator": []
+  },
+  "upstream": {
+    "released": "v0.36.1",
+    "level": "minor"
+  }
+}
