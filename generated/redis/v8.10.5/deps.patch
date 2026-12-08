@@ -1,20 +1,20 @@
 diff --git a/alpine/Dockerfile b/alpine/Dockerfile
-index 1d96ac4..d0b6f1b 100644
+index 063e246..2ab3df3 100644
 --- a/alpine/Dockerfile
 +++ b/alpine/Dockerfile
 @@ -1,4 +1,4 @@
 -FROM alpine:3.23
-+FROM alpine:3.23@sha256:ff7f0c727dd796aa36787bfcd9a64bf35a6ce72a73451b3359fde849b6703d63
++FROM alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
  
  # add our user and group first to make sure their IDs get assigned consistently, regardless of whatever dependencies get added
  RUN set -eux; \
 diff --git a/debian/Dockerfile b/debian/Dockerfile
-index 004f914..d76dbc7 100644
+index 7d6a4cb..2dd2b29 100644
 --- a/debian/Dockerfile
 +++ b/debian/Dockerfile
 @@ -1,4 +1,4 @@
 -FROM debian:trixie-slim
-+FROM debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4
++FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
  
  # add our user and group first to make sure their IDs get assigned consistently, regardless of whatever dependencies get added
  RUN set -eux; \
