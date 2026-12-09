@@ -1,0 +1,95 @@
+{
+  "recipe": "otelcol-contrib",
+  "line": "v0",
+  "tag": "v0.166.0",
+  "commit": "d104c3ca0d4086782b1fc6a23c34df1fe6cc2497",
+  "status": "success",
+  "requires": {},
+  "plan": {
+    "bumps": [],
+    "unresolved": [
+      {
+        "ecosystem": "gomod",
+        "target": "distributions/otelcol-contrib/gen/go.mod",
+        "name": "golang.org/x/net",
+        "installed": "v0.63.0",
+        "vuln_id": "CVE-2026-97044",
+        "severity": "UNKNOWN",
+        "fixed": "0.64.0",
+        "why": "cooldown: v0.64.0 released 0 day(s) ago (eligible 2026-12-15)",
+        "eligible": "2026-12-15T21:49:24+00:00"
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "distributions/otelcol-contrib/gen/go.mod",
+        "name": "golang.org/x/net",
+        "installed": "v0.63.0",
+        "vuln_id": "CVE-2026-97047",
+        "severity": "UNKNOWN",
+        "fixed": "0.64.0",
+        "why": "cooldown: v0.64.0 released 0 day(s) ago (eligible 2026-12-15)",
+        "eligible": "2026-12-15T21:49:24+00:00"
+      }
+    ],
+    "toolchain": {}
+  },
+  "changes": [],
+  "failures": [
+    {
+      "ecosystem": "dockerfile",
+      "target": "distributions/otelcol-contrib/Dockerfile",
+      "name": "alpine",
+      "wanted": "3.25",
+      "error": "newer tag 3.25 exists beyond the `patch` level for base images (set `level: minor` on this dockerfile ecosystem, or bump it in patches/)",
+      "hint": true
+    }
+  ],
+  "unresolved": [
+    {
+      "ecosystem": "gomod",
+      "target": "distributions/otelcol-contrib/gen/go.mod",
+      "name": "golang.org/x/net",
+      "installed": "v0.63.0",
+      "vuln_id": "CVE-2026-97044",
+      "severity": "UNKNOWN",
+      "fixed": "0.64.0",
+      "why": "cooldown: v0.64.0 released 0 day(s) ago (eligible 2026-12-15)",
+      "eligible": "2026-12-15T21:49:24+00:00"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "distributions/otelcol-contrib/gen/go.mod",
+      "name": "golang.org/x/net",
+      "installed": "v0.63.0",
+      "vuln_id": "CVE-2026-97047",
+      "severity": "UNKNOWN",
+      "fixed": "0.64.0",
+      "why": "cooldown: v0.64.0 released 0 day(s) ago (eligible 2026-12-15)",
+      "eligible": "2026-12-15T21:49:24+00:00"
+    }
+  ],
+  "skips": [],
+  "tests": {
+    "configured": false,
+    "ran": false,
+    "passed": false
+  },
+  "gate": {
+    "opentelemetry-collector-contrib": {
+      "passed": true,
+      "deny": [],
+      "warn": []
+    }
+  },
+  "leftovers": {
+    "opentelemetry-collector-contrib": [
+      "CVE-2026-97044|golang.org/x/net|otelcol-contrib",
+      "CVE-2026-97047|golang.org/x/net|otelcol-contrib",
+      "CVE-2026-97050|stdlib|otelcol-contrib"
+    ]
+  },
+  "upstream": {
+    "released": "v0.165.0",
+    "level": "minor"
+  }
+}
