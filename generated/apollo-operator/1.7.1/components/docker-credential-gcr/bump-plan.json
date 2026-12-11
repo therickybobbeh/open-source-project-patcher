@@ -1,8 +1,8 @@
 {
   "recipe": "docker-credential-gcr",
-  "line": "docker-credential-gcr-2.2.1",
-  "tag": "v2.2.1",
-  "commit": "bdb02de47220ee2a7577d7cd9d02db134b4c8460",
+  "line": "docker-credential-gcr-2.2.2",
+  "tag": "v2.2.2",
+  "commit": "a3fe5be1353d4c5922d5d7efeed2f59f98488fca",
   "status": "no-changes",
   "requires": {},
   "plan": {
