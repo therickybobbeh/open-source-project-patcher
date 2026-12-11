@@ -1,6 +1,6 @@
-## ➖ docker-credential-gcr `v2.2.1` — no-changes
+## ➖ docker-credential-gcr `v2.2.2` — no-changes
 
-Upstream: https://github.com/GoogleCloudPlatform/docker-credential-gcr @ `bdb02de47220` (line `docker-credential-gcr-2.2.1`)
+Upstream: https://github.com/GoogleCloudPlatform/docker-credential-gcr @ `a3fe5be1353d` (line `docker-credential-gcr-2.2.2`)
 
 ### Fixable vulnerabilities (critical / high / medium / low)
 
