@@ -7,7 +7,10 @@ Upstream: https://github.com/strimzi/strimzi-kafka-operator @ `555c3e0f07c2` (li
 | Artifact | Before | After | Fixed | New |
 |---|---|---|---|---|
 | source (`trivy fs`) | 0 / 1 / 1 / 0 | 0 / 0 / 1 / 0 | 1 | 0 |
-| image `strimzi-kafka` | 0 / 13 / 32 / 1 | 0 / 11 / 19 / 1 | 15 | 0 |
+| image `strimzi-kafka` | 0 / 37 / 81 / 9 | 0 / 11 / 19 / 1 | 101 | 0 |
+
+- `CVE-2026-97044` is still in image `strimzi-kafka` (`opt/kafka-exporter/kafka_exporter`), in `golang.org/x/net` v0.62.0, fixed in 0.64.0: not counted as fixed
+- `CVE-2026-97047` is still in image `strimzi-kafka` (`opt/kafka-exporter/kafka_exporter`), in `golang.org/x/net` v0.62.0, fixed in 0.64.0: not counted as fixed
 
 ### Release gate (reported only (`gate.enforce: false`))
 
@@ -17,9 +20,9 @@ Upstream: https://github.com/strimzi/strimzi-kafka-operator @ `555c3e0f07c2` (li
 
 | Ecosystem | File | Package | From | To | Why |
 |---|---|---|---|---|---|
-| maven | `docker-images/artifacts/kafka-thirdparty-libs/4.3.2/pom.xml` | `com.google.guava:guava` | `33.5.0-android` | `33.7.2-android` | CVE-2026-102554, override: CVE-2026-102554 is fixed in 33.7.2, published as 33.7.2-android (the flavor the add-ons use) |
-| dockerfile | `docker-images/base/Dockerfile` | `registry.access.redhat.com/ubi9/ubi-minimal` | `ubi-minimal:latest` | `ubi-minimal:latest@sha256:f26ef64172ea61f5ac5ba4be8c5c738bf8760b22b3e5148ce7b40f7308ab32db` | base image refresh |
-| dockerfile | `docker-images/base/Dockerfile` | `registry.access.redhat.com/ubi9/ubi-minimal` | `ubi-minimal:latest` | `ubi-minimal:latest@sha256:f26ef64172ea61f5ac5ba4be8c5c738bf8760b22b3e5148ce7b40f7308ab32db` | base image refresh |
+| maven | `docker-images/artifacts/kafka-thirdparty-libs/4.3.2/pom.xml` | `com.google.guava:guava` | `33.5.0-android` | `33.7.2-android` | CVE-2026-102554 |
+| dockerfile | `docker-images/base/Dockerfile` | `registry.access.redhat.com/ubi9/ubi-minimal` | `ubi-minimal:latest` | `ubi-minimal:latest@sha256:969c614c9128a36df6652a1b2a4e8cd20f3bb8ee0e95b4a2942389d374e82d74` | base image refresh |
+| dockerfile | `docker-images/base/Dockerfile` | `registry.access.redhat.com/ubi9/ubi-minimal` | `ubi-minimal:latest` | `ubi-minimal:latest@sha256:969c614c9128a36df6652a1b2a4e8cd20f3bb8ee0e95b4a2942389d374e82d74` | base image refresh |
 
 ### Still fixable after patching
 
@@ -33,7 +36,7 @@ Upstream: https://github.com/strimzi/strimzi-kafka-operator @ `555c3e0f07c2` (li
 | HIGH | CVE-2026-68497 | `com.fasterxml.jackson.core:jackson-databind` | `2.21.1` | `2.18.10, 2.21.6, 2.22.2` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/jackson-databind-2.21.1.jar` (not built from this source) |
 | HIGH | CVE-2026-91776 | `com.fasterxml.jackson.core:jackson-databind` | `2.21.1` | `2.18.11, 2.21.7, 2.22.3` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/jackson-databind-2.21.1.jar` (not built from this source) |
 | HIGH | CVE-2026-91777 | `com.fasterxml.jackson.core:jackson-databind` | `2.21.1` | `2.21.7, 2.18.11, 2.22.3` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/jackson-databind-2.21.1.jar` (not built from this source) |
-| HIGH | CVE-2026-102554 | `com.google.guava:guava` | `32.1.3-jre` | `33.7.2` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/guava-32.1.3-jre.jar` (not built from this source) |
+| HIGH | CVE-2026-102554 | `com.google.guava:guava` | `32.1.3-jre` | `33.7.2-android` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/guava-32.1.3-jre.jar` (not built from this source) |
 | HIGH | CVE-2026-108106 | `org.xerial.snappy:snappy-java` | `1.1.10.5` | `1.1.10.9` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/snappy-java-1.1.10.5.jar` (not built from this source) |
 | HIGH | CVE-2026-93451 | `org.xerial.snappy:snappy-java` | `1.1.10.5` | `1.1.10.9` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/snappy-java-1.1.10.5.jar` (not built from this source) |
 | MEDIUM | CVE-2026-106450 | `at.yawk.lz4:lz4-java` | `1.10.2` | `1.11.4` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/lz4-java-1.10.2.jar` (not built from this source) |
@@ -41,7 +44,7 @@ Upstream: https://github.com/strimzi/strimzi-kafka-operator @ `555c3e0f07c2` (li
 | MEDIUM | CVE-2026-106453 | `at.yawk.lz4:lz4-java` | `1.10.2` | `1.11.2` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/lz4-java-1.10.2.jar` (not built from this source) |
 | MEDIUM | CVE-2026-59949 | `at.yawk.lz4:lz4-java` | `1.10.2` | `1.11.1` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/lz4-java-1.10.2.jar` (not built from this source) |
 | MEDIUM | CVE-2026-19032 | `com.fasterxml.jackson.core:jackson-databind` | `2.21.1` | `2.18.10, 2.21.6, 2.22.2` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/jackson-databind-2.21.1.jar` (not built from this source) |
-| MEDIUM | CVE-2026-54514 | `com.fasterxml.jackson.core:jackson-databind` | `2.21.1` | `2.18.8, 2.21.4, 3.1.4` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/jackson-databind-2.21.1.jar` (not built from this source) |
+| MEDIUM | CVE-2026-54514 | `com.fasterxml.jackson.core:jackson-databind` | `2.21.1` | `2.18.8, 2.21.4` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/jackson-databind-2.21.1.jar` (not built from this source) |
 | MEDIUM | CVE-2026-54515 | `com.fasterxml.jackson.core:jackson-databind` | `2.21.1` | `3.1.4, 2.18.9, 2.21.5, 2.22.1` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/jackson-databind-2.21.1.jar` (not built from this source) |
 | MEDIUM | CVE-2026-54516 | `com.fasterxml.jackson.core:jackson-databind` | `2.21.1` | `2.21.4, 3.1.4` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/jackson-databind-2.21.1.jar` (not built from this source) |
 | MEDIUM | CVE-2026-54517 | `com.fasterxml.jackson.core:jackson-databind` | `2.21.1` | `2.21.4, 3.1.4` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/jackson-databind-2.21.1.jar` (not built from this source) |
@@ -57,7 +60,8 @@ Upstream: https://github.com/strimzi/strimzi-kafka-operator @ `555c3e0f07c2` (li
 | MEDIUM | CVE-2026-59171 | `org.json:json` | `20231013` | `20260719` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/json-20231013.jar` (not built from this source) |
 | MEDIUM | CVE-2026-116590 | `org.xerial.snappy:snappy-java` | `1.1.10.5` | `1.1.10.9` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/snappy-java-1.1.10.5.jar` (not built from this source) |
 | LOW | CVE-2026-106449 | `at.yawk.lz4:lz4-java` | `1.10.2` | `1.11.4` | image `strimzi-kafka` | in bundled artifact `opt/cruise-control/libs/lz4-java-1.10.2.jar` (not built from this source) |
-| UNKNOWN | GO-2026-5932 | `golang.org/x/crypto` | `v0.58.0` | `0.58.1-0.20261009181718-2f1f834330b2` | image `strimzi-kafka` | component `kafka-exporter` (rebuilt from source): untagged: the fix (0.58.1-0.20261009181718-2f1f834330b2) is a commit, not a release; the first tagged release  |
+| UNKNOWN | CVE-2026-97044 | `golang.org/x/net` | `v0.62.0` | `0.64.0` | image `strimzi-kafka` | component `kafka-exporter` (rebuilt from source): cooldown: v0.64.0 released 3 day(s) ago (eligible 2026-12-15) |
+| UNKNOWN | CVE-2026-97047 | `golang.org/x/net` | `v0.62.0` | `0.64.0` | image `strimzi-kafka` | component `kafka-exporter` (rebuilt from source): cooldown: v0.64.0 released 3 day(s) ago (eligible 2026-12-15) |
 
 ### Upstream tests
 
@@ -73,11 +77,10 @@ Not run.
 
 | Image | Component | Path | Version | Status | Bumps | Tests | Notes |
 |---|---|---|---|---|---|---|---|
-| strimzi-kafka | kafka-exporter | `/opt/kafka-exporter/kafka_exporter` | 1.11.0 | success | 1 | passed | version from Go build info |
+| strimzi-kafka | kafka-exporter | `/opt/kafka-exporter/kafka_exporter` | 1.11.0 | success | 3 | passed | version from Go build info |
 
 ### Notes
 
 - Only Strimzi's default Kafka version is built, the one in the image tag. When Strimzi moves its default, the build stops at its first step and prints the two `vars` to set in the recipe.
 - No upstream tests cover this image (Strimzi tests it with system tests on a cluster); the checks are upstream's classpath-collision check in the build and the smoke tests.
 - Cruise Control's libraries (/opt/cruise-control/libs) are not bumped, as upstream doesn't override them (it can't test Cruise Control); their findings stay in the report.
-- release date of com.google.guava:guava 33.7.2 unknown; bumped without the 7-day age check
