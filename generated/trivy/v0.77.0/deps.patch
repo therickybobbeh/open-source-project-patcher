@@ -1,0 +1,10 @@
+diff --git a/Dockerfile b/Dockerfile
+index aa04f66..1df1b66 100644
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -1,4 +1,4 @@
+-FROM alpine:3.24.3
++FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+ # The Alpine base image tag lags behind security fixes in its repository,
+ # so upgrade preinstalled packages to the latest patched versions.
+ RUN apk --no-cache upgrade && apk --no-cache add ca-certificates git
