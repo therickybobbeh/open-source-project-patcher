@@ -1,0 +1,64 @@
+{
+  "recipe": "strimzi-maven-builder",
+  "line": "1",
+  "tag": "1.4.0",
+  "commit": "9c7d2e6703837265b3c155097cacc31c9989a22f",
+  "status": "success",
+  "requires": {},
+  "plan": {
+    "bumps": [],
+    "unresolved": [],
+    "toolchain": {}
+  },
+  "changes": [
+    {
+      "ecosystem": "dockerfile",
+      "target": "docker-images/maven-builder/Dockerfile",
+      "name": "registry.access.redhat.com/ubi9/ubi-micro",
+      "old": "ubi-micro:latest",
+      "new": "ubi-micro:latest@sha256:9a20f9b755ac6d976f5259bc482b244d61afc340fd3b435f4465d5b4c7ba6d50",
+      "note": "base image refresh",
+      "level": "patch"
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "docker-images/maven-builder/Dockerfile",
+      "name": "registry.access.redhat.com/ubi9/ubi-minimal",
+      "old": "ubi-minimal:latest",
+      "new": "ubi-minimal:latest@sha256:969c614c9128a36df6652a1b2a4e8cd20f3bb8ee0e95b4a2942389d374e82d74",
+      "note": "base image refresh",
+      "level": "patch"
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "docker-images/maven-builder/Dockerfile",
+      "name": "registry.access.redhat.com/ubi9/ubi-micro",
+      "old": "ubi-micro:latest",
+      "new": "ubi-micro:latest@sha256:9a20f9b755ac6d976f5259bc482b244d61afc340fd3b435f4465d5b4c7ba6d50",
+      "note": "base image refresh",
+      "level": "patch"
+    }
+  ],
+  "failures": [],
+  "unresolved": [],
+  "skips": [],
+  "tests": {
+    "configured": false,
+    "ran": false,
+    "passed": false
+  },
+  "gate": {
+    "strimzi-maven-builder": {
+      "passed": true,
+      "deny": [],
+      "warn": []
+    }
+  },
+  "leftovers": {
+    "strimzi-maven-builder": []
+  },
+  "upstream": {
+    "released": "1.3.1",
+    "level": "minor"
+  }
+}
