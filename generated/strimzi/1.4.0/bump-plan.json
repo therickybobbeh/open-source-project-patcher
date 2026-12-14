@@ -1,0 +1,293 @@
+{
+  "recipe": "strimzi",
+  "line": "1",
+  "tag": "1.4.0",
+  "commit": "9c7d2e6703837265b3c155097cacc31c9989a22f",
+  "status": "success",
+  "requires": {},
+  "plan": {
+    "bumps": [
+      {
+        "ecosystem": "maven",
+        "target": "cluster-operator/pom.xml",
+        "name": "at.yawk.lz4:lz4-java",
+        "installed": "1.11.2",
+        "to": "1.11.4",
+        "level": "patch",
+        "reasons": [
+          "CVE-2026-106449",
+          "CVE-2026-106450",
+          "CVE-2026-106451"
+        ],
+        "direct": false,
+        "dir": "cluster-operator"
+      },
+      {
+        "ecosystem": "maven",
+        "target": "cluster-operator/pom.xml",
+        "name": "org.xerial.snappy:snappy-java",
+        "installed": "1.1.10.7",
+        "to": "1.1.10.9",
+        "level": "patch",
+        "reasons": [
+          "CVE-2026-108106",
+          "CVE-2026-116590",
+          "CVE-2026-93451"
+        ],
+        "direct": false,
+        "dir": "cluster-operator"
+      },
+      {
+        "ecosystem": "maven",
+        "target": "config-model-generator/pom.xml",
+        "name": "at.yawk.lz4:lz4-java",
+        "installed": "1.11.2",
+        "to": "1.11.4",
+        "level": "patch",
+        "reasons": [
+          "CVE-2026-106449",
+          "CVE-2026-106450",
+          "CVE-2026-106451"
+        ],
+        "direct": false,
+        "dir": "config-model-generator"
+      },
+      {
+        "ecosystem": "maven",
+        "target": "config-model-generator/pom.xml",
+        "name": "org.xerial.snappy:snappy-java",
+        "installed": "1.1.10.7",
+        "to": "1.1.10.9",
+        "level": "patch",
+        "reasons": [
+          "CVE-2026-108106",
+          "CVE-2026-116590",
+          "CVE-2026-93451"
+        ],
+        "direct": false,
+        "dir": "config-model-generator"
+      },
+      {
+        "ecosystem": "maven",
+        "target": "kafka-init/pom.xml",
+        "name": "at.yawk.lz4:lz4-java",
+        "installed": "1.11.2",
+        "to": "1.11.4",
+        "level": "patch",
+        "reasons": [
+          "CVE-2026-106449",
+          "CVE-2026-106450",
+          "CVE-2026-106451"
+        ],
+        "direct": false,
+        "dir": "kafka-init"
+      },
+      {
+        "ecosystem": "maven",
+        "target": "kafka-init/pom.xml",
+        "name": "org.xerial.snappy:snappy-java",
+        "installed": "1.1.10.7",
+        "to": "1.1.10.9",
+        "level": "patch",
+        "reasons": [
+          "CVE-2026-108106",
+          "CVE-2026-116590",
+          "CVE-2026-93451"
+        ],
+        "direct": false,
+        "dir": "kafka-init"
+      },
+      {
+        "ecosystem": "maven",
+        "target": "operator-common/pom.xml",
+        "name": "at.yawk.lz4:lz4-java",
+        "installed": "1.11.2",
+        "to": "1.11.4",
+        "level": "patch",
+        "reasons": [
+          "CVE-2026-106449",
+          "CVE-2026-106450",
+          "CVE-2026-106451"
+        ],
+        "direct": false,
+        "dir": "operator-common"
+      },
+      {
+        "ecosystem": "maven",
+        "target": "operator-common/pom.xml",
+        "name": "org.xerial.snappy:snappy-java",
+        "installed": "1.1.10.7",
+        "to": "1.1.10.9",
+        "level": "patch",
+        "reasons": [
+          "CVE-2026-108106",
+          "CVE-2026-116590",
+          "CVE-2026-93451"
+        ],
+        "direct": false,
+        "dir": "operator-common"
+      },
+      {
+        "ecosystem": "maven",
+        "target": "pom.xml",
+        "name": "at.yawk.lz4:lz4-java",
+        "installed": "1.11.2",
+        "to": "1.11.4",
+        "level": "patch",
+        "reasons": [
+          "CVE-2026-106449",
+          "CVE-2026-106450",
+          "CVE-2026-106451"
+        ],
+        "direct": false,
+        "dir": "."
+      },
+      {
+        "ecosystem": "maven",
+        "target": "pom.xml",
+        "name": "org.xerial.snappy:snappy-java",
+        "installed": "1.1.10.7",
+        "to": "1.1.10.9",
+        "level": "patch",
+        "reasons": [
+          "CVE-2026-108106",
+          "CVE-2026-116590",
+          "CVE-2026-93451"
+        ],
+        "direct": false,
+        "dir": "."
+      },
+      {
+        "ecosystem": "maven",
+        "target": "topic-operator/pom.xml",
+        "name": "at.yawk.lz4:lz4-java",
+        "installed": "1.11.2",
+        "to": "1.11.4",
+        "level": "patch",
+        "reasons": [
+          "CVE-2026-106449",
+          "CVE-2026-106450",
+          "CVE-2026-106451"
+        ],
+        "direct": false,
+        "dir": "topic-operator"
+      },
+      {
+        "ecosystem": "maven",
+        "target": "topic-operator/pom.xml",
+        "name": "org.xerial.snappy:snappy-java",
+        "installed": "1.1.10.7",
+        "to": "1.1.10.9",
+        "level": "patch",
+        "reasons": [
+          "CVE-2026-108106",
+          "CVE-2026-116590",
+          "CVE-2026-93451"
+        ],
+        "direct": false,
+        "dir": "topic-operator"
+      },
+      {
+        "ecosystem": "maven",
+        "target": "user-operator/pom.xml",
+        "name": "at.yawk.lz4:lz4-java",
+        "installed": "1.11.2",
+        "to": "1.11.4",
+        "level": "patch",
+        "reasons": [
+          "CVE-2026-106449",
+          "CVE-2026-106450",
+          "CVE-2026-106451"
+        ],
+        "direct": false,
+        "dir": "user-operator"
+      },
+      {
+        "ecosystem": "maven",
+        "target": "user-operator/pom.xml",
+        "name": "org.xerial.snappy:snappy-java",
+        "installed": "1.1.10.7",
+        "to": "1.1.10.9",
+        "level": "patch",
+        "reasons": [
+          "CVE-2026-108106",
+          "CVE-2026-116590",
+          "CVE-2026-93451"
+        ],
+        "direct": false,
+        "dir": "user-operator"
+      }
+    ],
+    "unresolved": [],
+    "toolchain": {}
+  },
+  "changes": [
+    {
+      "ecosystem": "maven",
+      "target": "pom.xml",
+      "name": "at.yawk.lz4:lz4-java",
+      "old": "1.11.2",
+      "new": "1.11.4",
+      "note": "CVE-2026-106449, CVE-2026-106450, CVE-2026-106451",
+      "level": "patch"
+    },
+    {
+      "ecosystem": "maven",
+      "target": "pom.xml",
+      "name": "org.xerial.snappy:snappy-java",
+      "old": "1.1.10.7",
+      "new": "1.1.10.9",
+      "note": "CVE-2026-108106, CVE-2026-116590, CVE-2026-93451",
+      "level": "patch"
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "docker-images/base/Dockerfile",
+      "name": "registry.access.redhat.com/ubi9/ubi-micro",
+      "old": "ubi-micro:latest",
+      "new": "ubi-micro:latest@sha256:9a20f9b755ac6d976f5259bc482b244d61afc340fd3b435f4465d5b4c7ba6d50",
+      "note": "base image refresh",
+      "level": "patch"
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "docker-images/base/Dockerfile",
+      "name": "registry.access.redhat.com/ubi9/ubi-minimal",
+      "old": "ubi-minimal:latest",
+      "new": "ubi-minimal:latest@sha256:969c614c9128a36df6652a1b2a4e8cd20f3bb8ee0e95b4a2942389d374e82d74",
+      "note": "base image refresh",
+      "level": "patch"
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "docker-images/base/Dockerfile",
+      "name": "registry.access.redhat.com/ubi9/ubi-micro",
+      "old": "ubi-micro:latest",
+      "new": "ubi-micro:latest@sha256:9a20f9b755ac6d976f5259bc482b244d61afc340fd3b435f4465d5b4c7ba6d50",
+      "note": "base image refresh",
+      "level": "patch"
+    }
+  ],
+  "failures": [],
+  "unresolved": [],
+  "skips": [],
+  "tests": {
+    "configured": true,
+    "ran": true,
+    "passed": true
+  },
+  "gate": {
+    "strimzi-operator": {
+      "passed": true,
+      "deny": [],
+      "warn": []
+    }
+  },
+  "leftovers": {
+    "strimzi-operator": []
+  },
+  "upstream": {
+    "released": "1.3.1",
+    "level": "minor"
+  }
+}
