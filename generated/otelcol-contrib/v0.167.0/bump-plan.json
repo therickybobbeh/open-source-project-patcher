@@ -1,0 +1,46 @@
+{
+  "recipe": "otelcol-contrib",
+  "line": "v0",
+  "tag": "v0.167.0",
+  "commit": "6b458ff43ed600e20b4583b65b3f1743927299b0",
+  "status": "success",
+  "requires": {},
+  "plan": {
+    "bumps": [],
+    "unresolved": [],
+    "toolchain": {}
+  },
+  "changes": [
+    {
+      "ecosystem": "dockerfile",
+      "target": "distributions/otelcol-contrib/Dockerfile",
+      "name": "alpine",
+      "old": "alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc",
+      "new": "alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e",
+      "note": "base image refresh",
+      "level": "patch"
+    }
+  ],
+  "failures": [],
+  "unresolved": [],
+  "skips": [],
+  "tests": {
+    "configured": false,
+    "ran": false,
+    "passed": false
+  },
+  "gate": {
+    "opentelemetry-collector-contrib": {
+      "passed": true,
+      "deny": [],
+      "warn": []
+    }
+  },
+  "leftovers": {
+    "opentelemetry-collector-contrib": []
+  },
+  "upstream": {
+    "released": "v0.165.0",
+    "level": "minor"
+  }
+}
