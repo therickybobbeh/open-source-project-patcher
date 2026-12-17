@@ -1,0 +1,158 @@
+{
+  "recipe": "copacetic",
+  "line": "v0",
+  "tag": "v0.16.0",
+  "commit": "52ed9252ec74b0efe4fd91779f942c4cf109c91c",
+  "status": "build-failed",
+  "requires": {},
+  "plan": {
+    "bumps": [],
+    "unresolved": [
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "github.com/docker/docker",
+        "installed": "v28.5.2+incompatible",
+        "vuln_id": "CVE-2026-41567",
+        "severity": "HIGH",
+        "fixed": null,
+        "why": "no fixed version"
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "github.com/docker/docker",
+        "installed": "v28.5.2+incompatible",
+        "vuln_id": "CVE-2026-42306",
+        "severity": "HIGH",
+        "fixed": null,
+        "why": "no fixed version"
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "github.com/docker/docker",
+        "installed": "v28.5.2+incompatible",
+        "vuln_id": "CVE-2026-33997",
+        "severity": "MEDIUM",
+        "fixed": "29.3.1",
+        "why": "needs-human: fix requires a bump beyond the `minor` policy"
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "github.com/docker/docker",
+        "installed": "v28.5.2+incompatible",
+        "vuln_id": "CVE-2026-41568",
+        "severity": "MEDIUM",
+        "fixed": null,
+        "why": "no fixed version"
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "github.com/docker/docker",
+        "installed": "v28.5.2+incompatible",
+        "vuln_id": "CVE-2026-92542",
+        "severity": "MEDIUM",
+        "fixed": "25.0.19-0.20260930191804-250d0dd1b699",
+        "why": "no fixed version above installed (fixed: 25.0.19-0.20260930191804-250d0dd1b699)"
+      }
+    ],
+    "toolchain": {}
+  },
+  "changes": [
+    {
+      "ecosystem": "dockerfile",
+      "target": "frontend.Dockerfile",
+      "name": "gcr.io/distroless/static-debian12",
+      "old": "static-debian12:nonroot",
+      "new": "static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab",
+      "note": "base image refresh",
+      "level": "patch"
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "Dockerfile.copa",
+      "name": "ARG GO_VERSION",
+      "old": "1.26.10",
+      "new": "1.26.12",
+      "note": "golang:1.26.10-trixie -> 1.26.12-trixie",
+      "level": "patch"
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "Dockerfile.copa",
+      "name": "debian",
+      "old": "debian:13-slim",
+      "new": "debian:13-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0",
+      "note": "base image refresh",
+      "level": "patch"
+    }
+  ],
+  "failures": [],
+  "unresolved": [
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "github.com/docker/docker",
+      "installed": "v28.5.2+incompatible",
+      "vuln_id": "CVE-2026-41567",
+      "severity": "HIGH",
+      "fixed": null,
+      "why": "no fixed version"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "github.com/docker/docker",
+      "installed": "v28.5.2+incompatible",
+      "vuln_id": "CVE-2026-42306",
+      "severity": "HIGH",
+      "fixed": null,
+      "why": "no fixed version"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "github.com/docker/docker",
+      "installed": "v28.5.2+incompatible",
+      "vuln_id": "CVE-2026-33997",
+      "severity": "MEDIUM",
+      "fixed": "29.3.1",
+      "why": "needs-human: fix requires a bump beyond the `minor` policy"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "github.com/docker/docker",
+      "installed": "v28.5.2+incompatible",
+      "vuln_id": "CVE-2026-41568",
+      "severity": "MEDIUM",
+      "fixed": null,
+      "why": "no fixed version"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "github.com/docker/docker",
+      "installed": "v28.5.2+incompatible",
+      "vuln_id": "CVE-2026-92542",
+      "severity": "MEDIUM",
+      "fixed": "25.0.19-0.20260930191804-250d0dd1b699",
+      "why": "no fixed version above installed (fixed: 25.0.19-0.20260930191804-250d0dd1b699)"
+    }
+  ],
+  "skips": [],
+  "tests": {
+    "configured": true,
+    "ran": true,
+    "passed": true
+  },
+  "gate": {},
+  "leftovers": {},
+  "upstream": {
+    "released": "v0.15.0",
+    "level": "minor"
+  }
+}
