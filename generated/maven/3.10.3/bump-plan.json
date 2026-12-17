@@ -1,8 +1,8 @@
 {
   "recipe": "maven",
   "line": "maven3",
-  "tag": "3.10.0",
-  "commit": "c6a55d328b2427432a791fcd0ea0650a878c657b",
+  "tag": "3.10.3",
+  "commit": "052a0698e6bbeedf5b265b5c53a6399bb9e4b972",
   "status": "success",
   "requires": {},
   "plan": {
@@ -16,7 +16,7 @@
       "target": "eclipse-temurin-17-noble/Dockerfile",
       "name": "eclipse-temurin",
       "old": "eclipse-temurin:17-jdk-noble",
-      "new": "eclipse-temurin:17-jdk-noble@sha256:ec2c8050c856a00986776ddd94d4facc9e872430c27799108ca318a26f9f1887",
+      "new": "eclipse-temurin:17-jdk-noble@sha256:5f91a9572227f2c3a4bc660386ca2c07eb2d280eec1d5f395fa08f4d18c9712e",
       "note": "base image refresh",
       "level": "patch"
     },
@@ -25,7 +25,7 @@
       "target": "eclipse-temurin-17-noble/Dockerfile",
       "name": "eclipse-temurin",
       "old": "eclipse-temurin:17-jdk-noble",
-      "new": "eclipse-temurin:17-jdk-noble@sha256:ec2c8050c856a00986776ddd94d4facc9e872430c27799108ca318a26f9f1887",
+      "new": "eclipse-temurin:17-jdk-noble@sha256:5f91a9572227f2c3a4bc660386ca2c07eb2d280eec1d5f395fa08f4d18c9712e",
       "note": "base image refresh",
       "level": "patch"
     },
@@ -34,7 +34,7 @@
       "target": "eclipse-temurin-21-noble/Dockerfile",
       "name": "eclipse-temurin",
       "old": "eclipse-temurin:21-jdk-noble",
-      "new": "eclipse-temurin:21-jdk-noble@sha256:114cabb73033ca4ce7ceec3deb62396bc1b716282bae051ed3c1d82e38fcab2d",
+      "new": "eclipse-temurin:21-jdk-noble@sha256:a14f6874e06bff96fbb3eba067a30fdb3581cf6ec59e1666b0e32b8635242138",
       "note": "base image refresh",
       "level": "patch"
     }
@@ -69,6 +69,6 @@
   },
   "upstream": {
     "released": "3.10.0",
-    "level": "same"
+    "level": "patch"
   }
 }
