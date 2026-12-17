@@ -1,31 +1,31 @@
 diff --git a/eclipse-temurin-17-noble/Dockerfile b/eclipse-temurin-17-noble/Dockerfile
-index 5394eb9..9b94dd6 100644
+index f2241dc..b651a7e 100644
 --- a/eclipse-temurin-17-noble/Dockerfile
 +++ b/eclipse-temurin-17-noble/Dockerfile
 @@ -1,4 +1,4 @@
 -FROM eclipse-temurin:17-jdk-noble AS builder
-+FROM eclipse-temurin:17-jdk-noble@sha256:ec2c8050c856a00986776ddd94d4facc9e872430c27799108ca318a26f9f1887 AS builder
++FROM eclipse-temurin:17-jdk-noble@sha256:5f91a9572227f2c3a4bc660386ca2c07eb2d280eec1d5f395fa08f4d18c9712e AS builder
  
- ARG MAVEN_VERSION=3.10.0
+ ARG MAVEN_VERSION=3.10.3
  ARG USER_HOME_DIR="/root"
 @@ -31,7 +31,7 @@ RUN mkdir -p ${MAVEN_HOME} ${MAVEN_HOME}/ref \
  RUN mvn --version
  
  
 -FROM eclipse-temurin:17-jdk-noble
-+FROM eclipse-temurin:17-jdk-noble@sha256:ec2c8050c856a00986776ddd94d4facc9e872430c27799108ca318a26f9f1887
++FROM eclipse-temurin:17-jdk-noble@sha256:5f91a9572227f2c3a4bc660386ca2c07eb2d280eec1d5f395fa08f4d18c9712e
  
  RUN apt-get update \
    && apt-get install -y ca-certificates curl git openssh-client --no-install-recommends \
 diff --git a/eclipse-temurin-21-noble/Dockerfile b/eclipse-temurin-21-noble/Dockerfile
-index 0c88e3b..3a1bf85 100644
+index ccfb7ff..b6526f7 100644
 --- a/eclipse-temurin-21-noble/Dockerfile
 +++ b/eclipse-temurin-21-noble/Dockerfile
 @@ -1,6 +1,6 @@
- FROM maven:3.10.0-eclipse-temurin-17-noble AS maven_upstream
+ FROM maven:3.10.3-eclipse-temurin-17-noble AS maven_upstream
  
 -FROM eclipse-temurin:21-jdk-noble
-+FROM eclipse-temurin:21-jdk-noble@sha256:114cabb73033ca4ce7ceec3deb62396bc1b716282bae051ed3c1d82e38fcab2d
++FROM eclipse-temurin:21-jdk-noble@sha256:a14f6874e06bff96fbb3eba067a30fdb3581cf6ec59e1666b0e32b8635242138
  
  RUN apt-get update \
    && apt-get install -y ca-certificates curl git openssh-client --no-install-recommends \
