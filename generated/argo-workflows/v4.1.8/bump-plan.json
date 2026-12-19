@@ -1,0 +1,225 @@
+{
+  "recipe": "argo-workflows",
+  "line": "v4.1",
+  "tag": "v4.1.8",
+  "commit": "f35309420c4c81033e1c3eb8c28aa9a18d42d973",
+  "status": "success",
+  "requires": {},
+  "plan": {
+    "bumps": [
+      {
+        "ecosystem": "yarn",
+        "target": "ui/yarn.lock",
+        "name": "diff",
+        "installed": "5.1.0",
+        "to": "5.2.2",
+        "level": "minor",
+        "reasons": [
+          "CVE-2026-24001"
+        ],
+        "direct": false,
+        "dir": "ui"
+      },
+      {
+        "ecosystem": "yarn",
+        "target": "ui/yarn.lock",
+        "name": "path-to-regexp",
+        "installed": "1.8.0",
+        "to": "1.9.0",
+        "level": "minor",
+        "reasons": [
+          "CVE-2024-45296"
+        ],
+        "direct": false,
+        "dir": "ui"
+      }
+    ],
+    "unresolved": [
+      {
+        "ecosystem": "yarn",
+        "target": "ui/yarn.lock",
+        "name": "uuid",
+        "installed": "9.0.1",
+        "vuln_id": "CVE-2026-41907",
+        "severity": "MEDIUM",
+        "fixed": "11.1.1, 12.0.1, 13.0.1",
+        "why": "needs-human: fix requires a bump beyond the `minor` policy"
+      }
+    ],
+    "toolchain": {}
+  },
+  "changes": [
+    {
+      "ecosystem": "dockerfile",
+      "target": "Dockerfile",
+      "name": "golang",
+      "old": "golang:1.26.12-alpine3.24",
+      "new": "golang:1.26.12-alpine3.24@sha256:331a6c8bb44067c328e5bf9b1dece056b1583432ece8f14fd160166c12fc98ef",
+      "note": "base image refresh",
+      "level": "patch"
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "Dockerfile",
+      "name": "node",
+      "old": "node:20-alpine",
+      "new": "node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
+      "note": "20-alpine -> 24-alpine (minVersions: the 24 line)",
+      "level": "patch"
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "Dockerfile",
+      "name": "registry.k8s.io/kubectl",
+      "old": "kubectl:v1.36.3@sha256:6e4fce3c83651edb91b74bc67701c5cd263dd8aa3cd4254b1798d6425a5ab789",
+      "new": "kubectl:v1.36.8@sha256:77966e0fd3e051675279e947dd669df39ed9875f46ca4a0320a99e0d20c5f7e3",
+      "note": "v1.36.3 -> v1.36.8",
+      "level": "patch"
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "Dockerfile",
+      "name": "alpine",
+      "old": "alpine:3.24",
+      "new": "alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
+      "note": "base image refresh",
+      "level": "patch"
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "Dockerfile",
+      "name": "alpine",
+      "old": "alpine:3.24",
+      "new": "alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
+      "note": "base image refresh",
+      "level": "patch"
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "Dockerfile",
+      "name": "alpine",
+      "old": "alpine:3.24",
+      "new": "alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
+      "note": "base image refresh",
+      "level": "patch"
+    }
+  ],
+  "failures": [
+    {
+      "ecosystem": "yarn",
+      "target": "ui/yarn.lock",
+      "name": "diff",
+      "wanted": "5.2.2",
+      "error": "needs-human: yarn.lock has diff on majors [4, 5]; a yarn resolution would force all of them to 5.2.2",
+      "hint": false
+    },
+    {
+      "ecosystem": "yarn",
+      "target": "ui/yarn.lock",
+      "name": "path-to-regexp",
+      "wanted": "1.9.0",
+      "error": "needs-human: yarn.lock has path-to-regexp on majors [0, 1]; a yarn resolution would force all of them to 1.9.0",
+      "hint": false
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "Dockerfile",
+      "name": "golang",
+      "wanted": "1.27.5-alpine3.24",
+      "error": "newer tag 1.27.5-alpine3.24 exists beyond the `patch` level for base images (set `level: minor` on this dockerfile ecosystem, or bump it in patches/)",
+      "hint": true
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "Dockerfile",
+      "name": "registry.k8s.io/kubectl",
+      "wanted": "v1.38.0",
+      "error": "newer tag v1.38.0 exists beyond the `patch` level for base images (set `level: minor` on this dockerfile ecosystem, or bump it in patches/)",
+      "hint": true
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "Dockerfile",
+      "name": "alpine",
+      "wanted": "3.25",
+      "error": "newer tag 3.25 exists beyond the `patch` level for base images (set `level: minor` on this dockerfile ecosystem, or bump it in patches/)",
+      "hint": true
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "Dockerfile",
+      "name": "alpine",
+      "wanted": "3.25",
+      "error": "newer tag 3.25 exists beyond the `patch` level for base images (set `level: minor` on this dockerfile ecosystem, or bump it in patches/)",
+      "hint": true
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "Dockerfile",
+      "name": "alpine",
+      "wanted": "3.25",
+      "error": "newer tag 3.25 exists beyond the `patch` level for base images (set `level: minor` on this dockerfile ecosystem, or bump it in patches/)",
+      "hint": true
+    }
+  ],
+  "unresolved": [
+    {
+      "ecosystem": "yarn",
+      "target": "ui/yarn.lock",
+      "name": "uuid",
+      "installed": "9.0.1",
+      "vuln_id": "CVE-2026-41907",
+      "severity": "MEDIUM",
+      "fixed": "11.1.1, 12.0.1, 13.0.1",
+      "why": "needs-human: fix requires a bump beyond the `minor` policy"
+    }
+  ],
+  "skips": [
+    {
+      "match": "^TestArtifactoryArtifactDriver_Load$",
+      "reason": "Downloads https://github.com/argoproj/argo-workflows over the live network (failed with `unexpected EOF` after 33s); unrelated to dependency updates",
+      "owner": "platform-team",
+      "expires": "2027-04-30",
+      "filter": null
+    }
+  ],
+  "tests": {
+    "configured": true,
+    "ran": true,
+    "passed": true
+  },
+  "gate": {
+    "workflow-controller": {
+      "passed": true,
+      "deny": [],
+      "warn": []
+    },
+    "argocli": {
+      "passed": true,
+      "deny": [],
+      "warn": []
+    },
+    "argoexec": {
+      "passed": true,
+      "deny": [],
+      "warn": [
+        "argoexec runs as root: give it a numeric non-root user (`user` on the recipe's image), or run it with runAsUser"
+      ]
+    },
+    "argoexec-nonroot": {
+      "passed": true,
+      "deny": [],
+      "warn": []
+    }
+  },
+  "leftovers": {
+    "workflow-controller": [],
+    "argocli": [],
+    "argoexec": [],
+    "argoexec-nonroot": []
+  },
+  "upstream": {
+    "released": "v4.1.6",
+    "level": "patch"
+  }
+}
