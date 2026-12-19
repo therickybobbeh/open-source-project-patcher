@@ -1,0 +1,58 @@
+diff --git a/Dockerfile b/Dockerfile
+index b3ae432..49c3e8e 100644
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -3,7 +3,7 @@ ARG GIT_COMMIT=unknown
+ ARG GIT_TAG=unknown
+ ARG GIT_TREE_STATE=unknown
+ 
+-FROM golang:1.26.12-alpine3.24 AS builder
++FROM golang:1.26.12-alpine3.24@sha256:331a6c8bb44067c328e5bf9b1dece056b1583432ece8f14fd160166c12fc98ef AS builder
+ 
+ # libc-dev to build openapi-gen
+ RUN apk update && apk add --no-cache \
+@@ -36,7 +36,7 @@ RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache
+ 
+ ####################################################################################################
+ 
+-FROM node:20-alpine AS argo-ui
++FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS argo-ui
+ 
+ RUN apk update && apk add --no-cache git
+ 
+@@ -141,7 +141,7 @@ ENTRYPOINT [ "argo" ]
+ 
+ ####################################################################################################
+ 
+-FROM registry.k8s.io/kubectl:v1.36.3@sha256:6e4fce3c83651edb91b74bc67701c5cd263dd8aa3cd4254b1798d6425a5ab789 AS argo-workflows-crdinstaller
++FROM registry.k8s.io/kubectl:v1.36.8@sha256:77966e0fd3e051675279e947dd669df39ed9875f46ca4a0320a99e0d20c5f7e3 AS argo-workflows-crdinstaller
+ 
+ USER 8737
+ 
+@@ -159,7 +159,7 @@ CMD [ "apply", "--server-side", "--force-conflicts", "-v=6", "-f", "/crds/full/"
+ # the build context, so each binary is built exactly once. On change Tilt
+ # rebuilds these (trivial COPY) and recreates the pod.
+ 
+-FROM alpine:3.24 AS workflow-controller-dev
++FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS workflow-controller-dev
+ RUN apk add --no-cache ca-certificates
+ COPY hack/ssh_known_hosts /etc/ssh/
+ COPY hack/nsswitch.conf /etc/
+@@ -172,7 +172,7 @@ ENTRYPOINT [ "workflow-controller" ]
+ 
+ ####################################################################################################
+ 
+-FROM alpine:3.24 AS argocli-dev
++FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS argocli-dev
+ RUN apk add --no-cache ca-certificates
+ WORKDIR /home/argo
+ COPY hack/ssh_known_hosts /etc/ssh/
+@@ -185,7 +185,7 @@ ENTRYPOINT [ "argo" ]
+ 
+ ####################################################################################################
+ 
+-FROM alpine:3.24 AS argoexec-dev
++FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS argoexec-dev
+ RUN apk add --no-cache ca-certificates mailcap
+ COPY hack/ssh_known_hosts /etc/ssh/
+ COPY hack/nsswitch.conf /etc/
