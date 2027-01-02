@@ -1,0 +1,313 @@
+{
+  "recipe": "trivy",
+  "line": "v0",
+  "tag": "v0.77.0",
+  "commit": "4443afacf0ed5869ea54462418ba06d9aaecdc0d",
+  "status": "success",
+  "requires": {},
+  "plan": {
+    "bumps": [
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+        "installed": "v1.47.0",
+        "to": "v1.48.0",
+        "level": "minor",
+        "reasons": [
+          "CVE-2026-162186",
+          "CVE-2026-162188",
+          "CVE-2026-162195"
+        ],
+        "direct": false,
+        "dir": "."
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+        "installed": "v1.47.0",
+        "to": "v1.48.0",
+        "level": "minor",
+        "reasons": [
+          "CVE-2026-162188"
+        ],
+        "direct": false,
+        "dir": "."
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+        "installed": "v1.47.0",
+        "to": "v1.48.0",
+        "level": "minor",
+        "reasons": [
+          "CVE-2026-162186",
+          "CVE-2026-162188",
+          "CVE-2026-162195"
+        ],
+        "direct": false,
+        "dir": "."
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "golang.org/x/net",
+        "installed": "v0.62.0",
+        "to": "v0.64.0",
+        "level": "minor",
+        "reasons": [
+          "CVE-2026-97044",
+          "CVE-2026-97047"
+        ],
+        "direct": true,
+        "dir": "."
+      }
+    ],
+    "unresolved": [
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "github.com/docker/distribution",
+        "installed": "v2.8.3+incompatible",
+        "vuln_id": "CVE-2026-85747",
+        "severity": "MEDIUM",
+        "fixed": null,
+        "why": "no fixed version"
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "github.com/docker/docker",
+        "installed": "v28.5.2+incompatible",
+        "vuln_id": "CVE-2026-41567",
+        "severity": "HIGH",
+        "fixed": null,
+        "why": "no fixed version"
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "github.com/docker/docker",
+        "installed": "v28.5.2+incompatible",
+        "vuln_id": "CVE-2026-42306",
+        "severity": "HIGH",
+        "fixed": null,
+        "why": "no fixed version"
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "github.com/docker/docker",
+        "installed": "v28.5.2+incompatible",
+        "vuln_id": "CVE-2026-92543",
+        "severity": "HIGH",
+        "fixed": null,
+        "why": "no fixed version"
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "github.com/docker/docker",
+        "installed": "v28.5.2+incompatible",
+        "vuln_id": "CVE-2026-33997",
+        "severity": "MEDIUM",
+        "fixed": "29.3.1",
+        "why": "needs-human: fix requires a bump beyond the `minor` policy"
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "github.com/docker/docker",
+        "installed": "v28.5.2+incompatible",
+        "vuln_id": "CVE-2026-41568",
+        "severity": "MEDIUM",
+        "fixed": null,
+        "why": "no fixed version"
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "github.com/docker/docker",
+        "installed": "v28.5.2+incompatible",
+        "vuln_id": "CVE-2026-92542",
+        "severity": "MEDIUM",
+        "fixed": "25.0.19-0.20260930191804-250d0dd1b699",
+        "why": "no fixed version above installed (fixed: 25.0.19-0.20260930191804-250d0dd1b699)"
+      },
+      {
+        "ecosystem": "gomod",
+        "target": "go.mod",
+        "name": "golang.org/x/crypto/openpgp",
+        "installed": "v0.1.0-deprecated",
+        "vuln_id": "GO-2026-5932",
+        "severity": "UNKNOWN",
+        "fixed": null,
+        "why": "no fixed version"
+      }
+    ],
+    "toolchain": {}
+  },
+  "changes": [
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+      "old": "v1.47.0",
+      "new": "v1.48.0",
+      "note": "CVE-2026-162186, CVE-2026-162188, CVE-2026-162195",
+      "level": "minor"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+      "old": "v1.47.0",
+      "new": "v1.48.0",
+      "note": "CVE-2026-162188",
+      "level": "minor"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+      "old": "v1.47.0",
+      "new": "v1.48.0",
+      "note": "CVE-2026-162186, CVE-2026-162188, CVE-2026-162195",
+      "level": "minor"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "golang.org/x/net",
+      "old": "v0.62.0",
+      "new": "v0.64.0",
+      "note": "CVE-2026-97044, CVE-2026-97047",
+      "level": "minor"
+    },
+    {
+      "ecosystem": "dockerfile",
+      "target": "Dockerfile",
+      "name": "alpine",
+      "old": "alpine:3.24.3",
+      "new": "alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf",
+      "note": "3.24.3 -> 3.24.4",
+      "level": "patch"
+    }
+  ],
+  "failures": [
+    {
+      "ecosystem": "dockerfile",
+      "target": "Dockerfile",
+      "name": "alpine",
+      "wanted": "3.25.1",
+      "error": "newer tag 3.25.1 exists beyond the `patch` level for base images (set `level: minor` on this dockerfile ecosystem, or bump it in patches/)",
+      "hint": true
+    }
+  ],
+  "unresolved": [
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "github.com/docker/distribution",
+      "installed": "v2.8.3+incompatible",
+      "vuln_id": "CVE-2026-85747",
+      "severity": "MEDIUM",
+      "fixed": null,
+      "why": "no fixed version"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "github.com/docker/docker",
+      "installed": "v28.5.2+incompatible",
+      "vuln_id": "CVE-2026-41567",
+      "severity": "HIGH",
+      "fixed": null,
+      "why": "no fixed version"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "github.com/docker/docker",
+      "installed": "v28.5.2+incompatible",
+      "vuln_id": "CVE-2026-42306",
+      "severity": "HIGH",
+      "fixed": null,
+      "why": "no fixed version"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "github.com/docker/docker",
+      "installed": "v28.5.2+incompatible",
+      "vuln_id": "CVE-2026-92543",
+      "severity": "HIGH",
+      "fixed": null,
+      "why": "no fixed version"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "github.com/docker/docker",
+      "installed": "v28.5.2+incompatible",
+      "vuln_id": "CVE-2026-33997",
+      "severity": "MEDIUM",
+      "fixed": "29.3.1",
+      "why": "needs-human: fix requires a bump beyond the `minor` policy"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "github.com/docker/docker",
+      "installed": "v28.5.2+incompatible",
+      "vuln_id": "CVE-2026-41568",
+      "severity": "MEDIUM",
+      "fixed": null,
+      "why": "no fixed version"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "github.com/docker/docker",
+      "installed": "v28.5.2+incompatible",
+      "vuln_id": "CVE-2026-92542",
+      "severity": "MEDIUM",
+      "fixed": "25.0.19-0.20260930191804-250d0dd1b699",
+      "why": "no fixed version above installed (fixed: 25.0.19-0.20260930191804-250d0dd1b699)"
+    },
+    {
+      "ecosystem": "gomod",
+      "target": "go.mod",
+      "name": "golang.org/x/crypto/openpgp",
+      "installed": "v0.1.0-deprecated",
+      "vuln_id": "GO-2026-5932",
+      "severity": "UNKNOWN",
+      "fixed": null,
+      "why": "no fixed version"
+    }
+  ],
+  "skips": [],
+  "tests": {
+    "configured": true,
+    "ran": true,
+    "passed": true
+  },
+  "gate": {
+    "trivy": {
+      "passed": true,
+      "deny": [],
+      "warn": [
+        "trivy runs as root: give it a numeric non-root user (`user` on the recipe's image), or run it with runAsUser"
+      ]
+    }
+  },
+  "leftovers": {
+    "trivy": []
+  },
+  "upstream": {
+    "released": "v0.76.2",
+    "level": "minor"
+  }
+}
